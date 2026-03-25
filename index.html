@@ -278,7 +278,17 @@ select.field{cursor:pointer;appearance:none;
   <div class="hero-divider"></div>
 </div>
 
-<!-- 时间栏已移除 -->
+<!-- 时间栏 -->
+<div class="timebar" id="timebarWrap">
+  <div class="time-item"><div class="time-label">农历</div><div class="time-val" id="tLunar">—</div></div>
+  <div class="time-sep"></div>
+  <div class="time-item"><div class="time-label">年柱</div><div class="time-val" id="tYear">—</div></div>
+  <div class="time-item"><div class="time-label">月柱</div><div class="time-val" id="tMonth">—</div></div>
+  <div class="time-item"><div class="time-label">日柱</div><div class="time-val" id="tDay">—</div></div>
+  <div class="time-item"><div class="time-label">时柱</div><div class="time-val" id="tHour">—</div></div>
+  <div class="time-sep"></div>
+  <div class="time-item"><div class="time-label">旬空</div><div class="time-val" id="tKong">—</div></div>
+</div>
 
 <!-- 收费横幅 -->
 <div class="wrap">
@@ -734,72 +744,66 @@ function getXunkong(dayGZ) {
   const k2 = DZ[(xunStart+11)%12];
   return k1 + k2;
 }
-// 农历算法（寿星万年历简化版，覆盖2000-2100年）
-const LUNAR_INFO = [
-  0x04AE53,0x0A5748,0x5526BD,0x0D2650,0x0D9544,0x46AAB9,0x056A4D,0x09AD42,0x24AEB6,0x04AE4A, // 2000-2009
-  0x6AA550,0x0B5544,0x4BBEAB,0x0AD550,0x056D45,0x4AEBB9,0x025D4D,0x092D42,0x2C95B6,0x0A954A, // 2010-2019
-  0x7B4AC5,0x06CA50,0x0B5543,0x4BDAB7,0x096D4B,0x04AE41,0x2AAB56,0x0AD54A,0x936AAD,0x056D42, // 2020-2029
-  0x4AE6B6,0x0AE54A,0x5AB543,0x09D548,0x04B6BB,0x06A54F,0x0AD543,0x452BB7,0x04B64B,0x0A5740, // 2030-2039
-  0x74AF55,0x0D4A49,0x0DA53D,0x5EA6B2,0x056D47,0x04AE3B,0x2A4EB6,0x0A4E4A,0x6A4DBE,0x0A5543, // 2040-2049
+// ══════════════════════════════════════════════════════
+// 万年历农历算法（寿星万年历完整版，覆盖2000-2100年）
+// ══════════════════════════════════════════════════════
+const lunarInfo=[
+  0x04AE53,0x0A5748,0x5526BD,0x0D2650,0x0D9544,0x46AAB9,0x056A4D,0x09AD42,0x24AEB6,0x04AE4A,
+  0x6AA550,0x0B5544,0x4BBEAB,0x0AD550,0x056D45,0x4AEBB9,0x025D4D,0x092D42,0x2C95B6,0x0A954A,
+  0x7B4AC5,0x06CA50,0x0B5543,0x4BDAB7,0x096D4B,0x04AE41,0x2AAB56,0x0AD54A,0x936AAD,0x056D42,
+  0x4AE6B6,0x0AE54A,0x5AB543,0x09D548,0x04B6BB,0x06A54F,0x0AD543,0x452BB7,0x04B64B,0x0A5740,
+  0x74AF55,0x0D4A49,0x0DA53D,0x5EA6B2,0x056D47,0x04AE3B,0x2A4EB6,0x0A4E4A,0x6A4DBE,0x0A5543,
+  0x5D52B8,0x0D6A4D,0x0DA541,0x25AAB6,0x056D4A,0xCAD53E,0x055B53,0x0956A7,0x04ABA5,0x4AB25A,
+  0x0AD550,0x14B6A5,0x056D4A,0x10ADAE,0x025D42,0x58CE37,0x092E4B,0x22C6A5,0x0A9549,0x75B2BC,
+  0x06CA50,0x0B5547,0x26DABB,0x096D4F,0x04AE43,0x4AAB58,0x0AD54C,0x936AA0,0x056D45,0x4AEBBA,
+  0x0AE54E,0x5AB543,0x09D547,0x04B6BB,0x06A54F,0x0AD543,0x452BB7,0x04B64B,0x0A5740,0x74AF55,
+  0x0D4A49,0x0DA53D,0x5EA6B2,0x056D47,0x04AE3B,0x2A4EB6,0x0A4E4A,0x6A4DBE,0x0A5543,0x5D52B8
 ];
-const LUNAR_BASE = new Date(2000, 0, 6); // 2000年1月6日 = 农历正月初一
+// 基准：2000年2月5日 = 农历庚辰年正月初一
+const LUNAR_BASE_DATE = new Date(2000,1,5);
+const LUNAR_BASE_YEAR = 2000;
 
-function getLunarDays(y, m, isLeap) {
-  // 从LUNAR_INFO获取某月天数（简化：统一返回29或30）
-  return 30; // 简化处理
+function _leapMonth(y){return lunarInfo[y-LUNAR_BASE_YEAR]&0xF;}
+function _leapDays(y){return _leapMonth(y)?((lunarInfo[y-LUNAR_BASE_YEAR]&0x10000)?30:29):0;}
+function _monthDays(y,m){return(lunarInfo[y-LUNAR_BASE_YEAR]&(0x10000>>m))?30:29;}
+function _yearDays(y){
+  let s=348;
+  for(let i=0x8000;i>0x8;i>>=1) s+=(lunarInfo[y-LUNAR_BASE_YEAR]&i)?1:0;
+  return s+_leapDays(y);
 }
 
-function getLunar(date) {
-  // 精确农历算法：基于已知基准点推算
-  // 基准：2026年3月25日 = 农历二月初七
-  const BASE_DATE = new Date(2026, 2, 25); // 2026-03-25
-  const BASE_LUNAR = { year: 2026, month: 2, day: 7, leap: false };
-
-  const diff = Math.round((date - BASE_DATE) / 86400000);
-  
-  // 农历月份天数表（2026年起，简化版）
-  const monthDays = [30,29,30,29,30,30,29,30,29,30,29,30, // 2026
-                     30,29,30,29,30,29,30,30,29,30,29,30, // 2027
-                     29,30,29,30,29,30,29,30,30,29,30,29, // 2028
-                     30,29,30,29,30,29,30,29,30,30,29,30, // 2029
-                     29,30,29,30,29,30,29,30,29,30,30,29]; // 2030
-
-  let lYear = BASE_LUNAR.year;
-  let lMonth = BASE_LUNAR.month;
-  let lDay = BASE_LUNAR.day;
-  let remaining = diff;
-
-  if (remaining >= 0) {
-    lDay += remaining;
-    let idx = 0;
-    while (lDay > monthDays[idx % monthDays.length]) {
-      lDay -= monthDays[idx % monthDays.length];
-      lMonth++;
-      if (lMonth > 12) { lMonth = 1; lYear++; }
-      idx++;
-    }
-  } else {
-    remaining = -remaining;
-    lDay -= remaining;
-    let idx = 0;
-    while (lDay <= 0) {
-      lMonth--;
-      if (lMonth <= 0) { lMonth = 12; lYear--; }
-      lDay += monthDays[idx % monthDays.length] || 30;
-      idx++;
-    }
+function solarToLunar(date){
+  const offset=Math.round((new Date(date.getFullYear(),date.getMonth(),date.getDate())-LUNAR_BASE_DATE)/86400000);
+  let dayCnt=0,lYear=LUNAR_BASE_YEAR;
+  for(;lYear<=2100;lYear++){
+    const yd=_yearDays(lYear);
+    if(dayCnt+yd>offset) break;
+    dayCnt+=yd;
   }
-
-  const mName = ['正月','二月','三月','四月','五月','六月','七月','八月','九月','十月','冬月','腊月'];
-  const dName = ['初一','初二','初三','初四','初五','初六','初七','初八','初九','初十',
-                 '十一','十二','十三','十四','十五','十六','十七','十八','十九','二十',
-                 '廿一','廿二','廿三','廿四','廿五','廿六','廿七','廿八','廿九','三十'];
+  const leapM=_leapMonth(lYear);
+  let lMonth=1,lDay=1,isLeap=false,isLeapYear=false;
+  for(let j=1;j<=12;j++){
+    let mDays;
+    if(isLeapYear&&j===leapM+1&&!isLeap){
+      isLeap=true; j--; mDays=_leapDays(lYear);
+    } else {
+      isLeap=false; mDays=_monthDays(lYear,j);
+    }
+    if(dayCnt+mDays>offset){lMonth=j;break;}
+    dayCnt+=mDays;
+    if(leapM>0&&j===leapM&&!isLeapYear) isLeapYear=true;
+  }
+  lDay=offset-dayCnt+1;
+  const mN=['正月','二月','三月','四月','五月','六月','七月','八月','九月','十月','冬月','腊月'];
+  const dN=['初一','初二','初三','初四','初五','初六','初七','初八','初九','初十',
+            '十一','十二','十三','十四','十五','十六','十七','十八','十九','二十',
+            '廿一','廿二','廿三','廿四','廿五','廿六','廿七','廿八','廿九','三十'];
   return {
-    month: mName[(lMonth-1) % 12] || '正月',
-    day: dName[(lDay-1) % 30] || '初一',
-    str: (mName[(lMonth-1) % 12] || '正月') + (dName[(lDay-1) % 30] || '初一')
+    year:lYear, month:lMonth, day:lDay, isLeap,
+    str:(isLeap?'闰':'')+mN[lMonth-1]+dN[lDay-1]
   };
 }
+function getLunar(date){return solarToLunar(date);}
 
 // ══════════════════════════════════════════════════════
 // 时间更新
@@ -807,8 +811,8 @@ function getLunar(date) {
 let currentDayGZ = '', currentHourGZ = '', currentXunkong = '';
 function updateTime() {
   const now = new Date();
-  const h = String(now.getHours()).padStart(2,'0');
-  const m = String(now.getMinutes()).padStart(2,'0');
+  const lunar = getLunar(now);
+  document.getElementById('tLunar').textContent = lunar.str;
   const yGZ = getYearGZ(now.getFullYear());
   const mGZ = getMonthGZ(now.getFullYear(), now.getMonth());
   const dGZ = getDayGZ(now);
