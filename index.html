@@ -278,19 +278,7 @@ select.field{cursor:pointer;appearance:none;
   <div class="hero-divider"></div>
 </div>
 
-<!-- 时间栏 -->
-<div class="timebar">
-  <div class="time-item"><div class="time-label">当前时间</div><div class="time-val big" id="tNow">--:--:--</div></div>
-  <div class="time-sep"></div>
-  <div class="time-item"><div class="time-label">农历</div><div class="time-val" id="tLunar">—</div></div>
-  <div class="time-sep"></div>
-  <div class="time-item"><div class="time-label">年柱</div><div class="time-val" id="tYear">—</div></div>
-  <div class="time-item"><div class="time-label">月柱</div><div class="time-val" id="tMonth">—</div></div>
-  <div class="time-item"><div class="time-label">日柱</div><div class="time-val" id="tDay">—</div></div>
-  <div class="time-item"><div class="time-label">时柱</div><div class="time-val" id="tHour">—</div></div>
-  <div class="time-sep"></div>
-  <div class="time-item"><div class="time-label">旬空</div><div class="time-val" id="tKong">—</div></div>
-</div>
+<!-- 时间栏已移除 -->
 
 <!-- 收费横幅 -->
 <div class="wrap">
@@ -821,10 +809,6 @@ function updateTime() {
   const now = new Date();
   const h = String(now.getHours()).padStart(2,'0');
   const m = String(now.getMinutes()).padStart(2,'0');
-  const s = String(now.getSeconds()).padStart(2,'0');
-  document.getElementById('tNow').textContent = `${h}:${m}:${s}`;
-  const lunar = getLunar(now);
-  document.getElementById('tLunar').textContent = lunar.str || `${lunar.month}${lunar.day}`;
   const yGZ = getYearGZ(now.getFullYear());
   const mGZ = getMonthGZ(now.getFullYear(), now.getMonth());
   const dGZ = getDayGZ(now);
@@ -1751,7 +1735,6 @@ function getYaoGejuAnalysis(g, monthWX) {
 // ══════════════════════════════════════════════════════
 initYaoRows();
 updateTime();
-setInterval(updateTime, 1000);
 // 设置时间起卦默认值
 const now = new Date();
 const pad = n=>String(n).padStart(2,'0');
