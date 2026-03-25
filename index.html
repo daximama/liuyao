@@ -7,53 +7,112 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700;900&family=Ma+Shan+Zheng&display=swap');
 :root{
-  --bg:#0a0806;--bg2:#110e08;--bg3:#1a1510;--bg4:#221c12;
+  /* 深蓝星空主题 */
+  --bg:#020818;--bg2:#050e24;--bg3:#081530;--bg4:#0c1d3e;
   --gold:#c8a84b;--gold2:#e8c96a;--gold3:#7a6228;--gold4:#3a2e14;
+  --blue:#1a4a8a;--blue2:#2a6ac0;--blue3:#4a90e0;--blue4:#7ab8f5;
+  --star:#e8f0ff;--star2:#a0c0ff;--star3:#6090d0;
   --red:#b83228;--red2:#e04030;--jade:#2a7050;--jade2:#3a9a6a;
-  --blue:#2a5080;--blue2:#4a80c0;--purple:#6a3a8a;--purple2:#9a5ac0;
-  --silver:#8a9aaa;--silver2:#b0c0cc;
-  --t1:#e8dcc8;--t2:#a09070;--t3:#5a4e38;--t4:#2a2418;
-  --bd:#2a2418;--bd2:#4a3e28;--bd3:#6a5a38;
+  --t1:#d0e4ff;--t2:#7090b0;--t3:#3a5070;--t4:#1a2a3a;
+  --bd:#0e2040;--bd2:#1a3060;--bd3:#2a4880;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
-body{background:var(--bg);color:var(--t1);font-family:'Noto Serif SC',serif;min-height:100vh;
-  background-image:radial-gradient(ellipse at 15% 15%,rgba(200,168,75,.05) 0,transparent 55%),
-  radial-gradient(ellipse at 85% 85%,rgba(42,112,80,.04) 0,transparent 55%),
-  url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c8a84b' fill-opacity='0.015'%3E%3Cpath d='M40 0L80 40L40 80L0 40z'/%3E%3C/g%3E%3C/svg%3E");}
+
+/* 星空背景 */
+body{
+  background:var(--bg);
+  color:var(--t1);
+  font-family:'Noto Serif SC',serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* 星空画布 */
+#starCanvas{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  pointer-events:none;z-index:0;
+}
+
+/* 所有内容在星空之上 */
+.topbar,.hero,.timebar,.wrap,.pay-banner{position:relative;z-index:1;}
 
 /* ══ 顶栏 ══ */
-.topbar{background:linear-gradient(180deg,#1a1408 0,#0a0806 100%);border-bottom:1px solid var(--bd2);
-  padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:52px;position:sticky;top:0;z-index:100;}
-.topbar-logo{font-family:'Ma Shan Zheng',serif;font-size:22px;color:var(--gold2);letter-spacing:6px;
-  text-shadow:0 0 20px rgba(200,168,75,.4);}
+.topbar{
+  background:linear-gradient(180deg,rgba(2,8,24,.95) 0,rgba(2,8,24,.7) 100%);
+  border-bottom:1px solid var(--bd2);
+  backdrop-filter:blur(8px);
+  padding:0 24px;display:flex;align-items:center;justify-content:space-between;
+  height:52px;position:sticky;top:0;z-index:100;
+}
+.topbar-logo{
+  font-family:'Ma Shan Zheng',serif;font-size:22px;
+  color:var(--blue4);letter-spacing:6px;
+  text-shadow:0 0 20px rgba(74,144,224,.6),0 0 40px rgba(74,144,224,.3);
+}
 .topbar-nav{display:flex;gap:4px;}
-.nav-btn{padding:6px 14px;background:transparent;border:1px solid transparent;color:var(--t2);
-  font-family:'Noto Serif SC',serif;font-size:12px;letter-spacing:2px;cursor:pointer;border-radius:2px;transition:.2s;}
-.nav-btn:hover,.nav-btn.active{border-color:var(--bd2);color:var(--gold);background:rgba(200,168,75,.06);}
+.nav-btn{
+  padding:6px 14px;background:transparent;border:1px solid transparent;
+  color:var(--t2);font-family:'Noto Serif SC',serif;font-size:12px;
+  letter-spacing:2px;cursor:pointer;border-radius:2px;transition:.2s;
+}
+.nav-btn:hover,.nav-btn.active{
+  border-color:var(--bd2);color:var(--blue4);
+  background:rgba(42,106,192,.1);
+}
 .topbar-right{display:flex;align-items:center;gap:12px;}
-.vip-tag{padding:4px 12px;background:linear-gradient(135deg,#8a6820,#c8a84b);border-radius:2px;
-  font-size:11px;color:#0a0806;letter-spacing:2px;cursor:pointer;transition:.2s;}
-.vip-tag:hover{box-shadow:0 0 12px rgba(200,168,75,.4);}
+.vip-tag{
+  padding:4px 12px;
+  background:linear-gradient(135deg,#1a3a7a,#2a6ac0);
+  border:1px solid var(--blue3);
+  border-radius:2px;font-size:11px;color:var(--blue4);
+  letter-spacing:2px;cursor:pointer;transition:.2s;
+}
+.vip-tag:hover{box-shadow:0 0 16px rgba(74,144,224,.5);}
 
-/* ══ 英雄区 ══ */
-.hero{text-align:center;padding:32px 20px 24px;position:relative;overflow:hidden;}
-.hero::before{content:'';position:absolute;inset:0;
-  background:radial-gradient(ellipse at 50% 100%,rgba(200,168,75,.08) 0,transparent 70%);pointer-events:none;}
-.hero-ornament{font-size:11px;color:var(--gold3);letter-spacing:10px;margin-bottom:10px;}
-.hero h1{font-family:'Ma Shan Zheng',serif;font-size:clamp(36px,7vw,64px);color:var(--gold2);
-  letter-spacing:14px;text-shadow:0 0 50px rgba(200,168,75,.35);margin-bottom:8px;}
+/* ══ 北斗星动画区 ══ */
+.hero{
+  text-align:center;padding:20px 20px 16px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 50%,rgba(42,106,192,.12) 0,transparent 70%);
+  pointer-events:none;
+}
+.beidou-wrap{
+  position:relative;width:180px;height:180px;margin:0 auto 16px;
+}
+#beidouCanvas{width:180px;height:180px;}
+
+.hero-ornament{font-size:11px;color:var(--star3);letter-spacing:10px;margin-bottom:8px;}
+.hero h1{
+  font-family:'Ma Shan Zheng',serif;
+  font-size:clamp(32px,6vw,56px);
+  color:var(--blue4);
+  letter-spacing:14px;
+  text-shadow:0 0 40px rgba(74,144,224,.5),0 0 80px rgba(74,144,224,.2);
+  margin-bottom:6px;
+}
 .hero-sub{font-size:12px;color:var(--t2);letter-spacing:5px;}
-.hero-divider{width:280px;height:1px;background:linear-gradient(90deg,transparent,var(--gold3),transparent);
-  margin:16px auto 0;}
+.hero-divider{
+  width:280px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--blue3),transparent);
+  margin:12px auto 0;
+}
 
 /* ══ 时间栏 ══ */
-.timebar{background:var(--bg2);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);
-  padding:12px 24px;display:flex;align-items:center;justify-content:center;gap:32px;flex-wrap:wrap;}
+.timebar{
+  background:rgba(5,14,36,.8);
+  border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);
+  backdrop-filter:blur(4px);
+  padding:10px 24px;display:flex;align-items:center;
+  justify-content:center;gap:32px;flex-wrap:wrap;
+}
 .time-item{text-align:center;}
 .time-label{font-size:10px;color:var(--t3);letter-spacing:3px;margin-bottom:3px;}
-.time-val{font-size:14px;color:var(--gold);letter-spacing:3px;}
-.time-val.big{font-size:20px;color:var(--gold2);}
+.time-val{font-size:14px;color:var(--blue4);letter-spacing:3px;}
+.time-val.big{font-size:20px;color:var(--star);}
 .time-sep{width:1px;height:36px;background:var(--bd2);}
 
 /* ══ 主布局 ══ */
@@ -62,198 +121,211 @@ body{background:var(--bg);color:var(--t1);font-family:'Noto Serif SC',serif;min-
 @media(max-width:960px){.layout{grid-template-columns:1fr;}}
 
 /* ══ 卡片 ══ */
-.card{background:var(--bg2);border:1px solid var(--bd);border-radius:3px;padding:20px;position:relative;overflow:hidden;}
-.card::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(200,168,75,.2),transparent);}
-.card-hd{font-size:11px;color:var(--gold);letter-spacing:4px;margin-bottom:16px;padding-bottom:10px;
-  border-bottom:1px solid var(--bd2);display:flex;align-items:center;gap:8px;}
-.card-hd::before{content:'◈';font-size:9px;color:var(--gold3);}
+.card{
+  background:rgba(5,14,36,.85);
+  border:1px solid var(--bd2);
+  border-radius:3px;padding:20px;
+  position:relative;overflow:hidden;
+  backdrop-filter:blur(6px);
+}
+.card::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(74,144,224,.3),transparent);
+}
+.card-hd{
+  font-size:11px;color:var(--blue4);letter-spacing:4px;
+  margin-bottom:16px;padding-bottom:10px;
+  border-bottom:1px solid var(--bd2);
+  display:flex;align-items:center;gap:8px;
+}
+.card-hd::before{content:'◈';font-size:9px;color:var(--blue3);}
 
 /* ══ 起卦方式 ══ */
 .qifa-tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;}
-.qifa-tab{padding:6px 12px;border:1px solid var(--bd);background:var(--bg3);color:var(--t2);
-  font-size:11px;letter-spacing:2px;cursor:pointer;border-radius:2px;transition:.2s;}
-.qifa-tab:hover,.qifa-tab.active{border-color:var(--gold3);color:var(--gold);background:rgba(200,168,75,.08);}
+.qifa-tab{
+  padding:6px 12px;border:1px solid var(--bd);
+  background:var(--bg3);color:var(--t2);
+  font-size:11px;letter-spacing:2px;cursor:pointer;border-radius:2px;transition:.2s;
+}
+.qifa-tab:hover,.qifa-tab.active{
+  border-color:var(--blue3);color:var(--blue4);
+  background:rgba(42,106,192,.12);
+}
 
 /* ══ 爻输入 ══ */
 .yao-rows{display:flex;flex-direction:column;gap:8px;}
 .yao-row{display:flex;align-items:center;gap:8px;}
 .yao-pos{width:28px;font-size:11px;color:var(--t3);text-align:right;flex-shrink:0;}
 .yao-sel{display:flex;gap:4px;flex:1;}
-.yao-opt{flex:1;padding:7px 2px;border:1px solid var(--bd);background:var(--bg3);color:var(--t2);
-  font-size:11px;cursor:pointer;border-radius:2px;transition:.2s;text-align:center;letter-spacing:0;}
+.yao-opt{
+  flex:1;padding:7px 2px;border:1px solid var(--bd);
+  background:var(--bg3);color:var(--t2);
+  font-size:11px;cursor:pointer;border-radius:2px;transition:.2s;text-align:center;
+}
 .yao-opt:hover{border-color:var(--bd2);color:var(--t1);}
-.yao-opt.y9{background:rgba(200,168,75,.2);border-color:var(--gold);color:var(--gold2);}
-.yao-opt.y7{background:rgba(200,168,75,.1);border-color:var(--gold3);color:var(--gold);}
-.yao-opt.y8{background:rgba(184,50,40,.1);border-color:var(--red);color:var(--red2);}
-.yao-opt.y6{background:rgba(184,50,40,.2);border-color:var(--red2);color:var(--red2);}
-.yao-gfx{width:36px;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
-.gfx-yang{width:32px;height:5px;background:var(--gold);border-radius:1px;}
-.gfx-yin{width:32px;height:5px;display:flex;gap:4px;}
-.gfx-yin span{flex:1;height:5px;background:var(--red);border-radius:1px;}
+.yao-opt.sel-yang{border-color:var(--blue3)!important;color:var(--blue4)!important;background:rgba(42,106,192,.15)!important;}
+.yao-opt.sel-yin{border-color:var(--star3)!important;color:var(--star2)!important;background:rgba(100,160,220,.1)!important;}
+.yao-opt.sel-oyang{border-color:#e8c96a!important;color:#e8c96a!important;background:rgba(232,201,106,.1)!important;}
+.yao-opt.sel-oyin{border-color:#9a5ac0!important;color:#c080f0!important;background:rgba(154,90,192,.1)!important;}
 
-/* ══ 表单元素 ══ */
-.field{width:100%;background:var(--bg3);border:1px solid var(--bd);border-radius:2px;
-  color:var(--t1);font-family:'Noto Serif SC',serif;font-size:13px;padding:9px 12px;outline:none;transition:.2s;resize:none;}
-.field:focus{border-color:var(--gold3);}
-.field::placeholder{color:var(--t3);}
-select.field{cursor:pointer;appearance:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%237a6228'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:right 10px center;padding-right:28px;}
-.field-label{font-size:10px;color:var(--gold3);letter-spacing:3px;margin-bottom:5px;}
-.field-group{display:flex;flex-direction:column;gap:4px;}
+/* ══ 表单 ══ */
+.field{
+  width:100%;padding:8px 10px;
+  background:var(--bg3);border:1px solid var(--bd2);
+  color:var(--t1);font-family:'Noto Serif SC',serif;font-size:12px;
+  border-radius:2px;outline:none;transition:.2s;
+}
+.field:focus{border-color:var(--blue3);box-shadow:0 0 8px rgba(42,106,192,.2);}
+.field-label{font-size:10px;color:var(--t3);letter-spacing:3px;margin-bottom:5px;}
+.field-group{margin-bottom:12px;}
 
 /* ══ 按钮 ══ */
-.btn-main{width:100%;padding:13px;background:linear-gradient(135deg,#7a5818,#c8a84b,#7a5818);
-  border:none;border-radius:2px;color:#0a0806;font-family:'Ma Shan Zheng',serif;font-size:18px;
-  letter-spacing:8px;cursor:pointer;transition:.3s;position:relative;overflow:hidden;}
-.btn-main::before{content:'';position:absolute;inset:0;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);
-  transform:translateX(-100%);transition:.5s;}
-.btn-main:hover::before{transform:translateX(100%);}
-.btn-main:hover{box-shadow:0 0 24px rgba(200,168,75,.45);}
-.btn-sm{padding:7px 16px;background:transparent;border:1px solid var(--bd2);color:var(--t2);
-  font-family:'Noto Serif SC',serif;font-size:12px;letter-spacing:2px;cursor:pointer;border-radius:2px;transition:.2s;}
-.btn-sm:hover{border-color:var(--gold3);color:var(--gold);}
-.btn-sm.primary{border-color:var(--gold3);color:var(--gold);background:rgba(200,168,75,.08);}
-.btn-sm.danger{border-color:var(--red);color:var(--red2);}
+.btn{
+  padding:10px 20px;border:1px solid var(--blue3);
+  background:linear-gradient(135deg,rgba(26,74,138,.8),rgba(42,106,192,.6));
+  color:var(--blue4);font-family:'Noto Serif SC',serif;
+  font-size:12px;letter-spacing:3px;cursor:pointer;border-radius:2px;
+  transition:.2s;width:100%;
+}
+.btn:hover{
+  background:linear-gradient(135deg,rgba(42,106,192,.9),rgba(74,144,224,.7));
+  box-shadow:0 0 16px rgba(74,144,224,.3);
+}
+.btn-sm{padding:6px 14px;font-size:11px;width:auto;}
+.btn-gold{
+  border-color:var(--gold3);
+  background:linear-gradient(135deg,rgba(58,46,20,.8),rgba(122,98,40,.6));
+  color:var(--gold2);
+}
+.btn-gold:hover{box-shadow:0 0 16px rgba(200,168,75,.3);}
 
-/* ══ 卦象区 ══ */
-.gua-area{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;}
-.gua-box{background:var(--bg3);border:1px solid var(--bd2);border-radius:3px;padding:16px;text-align:center;}
-.gua-box-title{font-size:10px;color:var(--t3);letter-spacing:4px;margin-bottom:12px;}
-.gua-name{font-family:'Ma Shan Zheng',serif;font-size:26px;color:var(--gold2);letter-spacing:4px;margin-bottom:3px;}
-.gua-trigrams{font-size:11px;color:var(--t2);letter-spacing:2px;margin-bottom:14px;}
-.yao-diagram{display:flex;flex-direction:column-reverse;gap:7px;align-items:center;width:100px;margin:0 auto;}
-.yd-row{display:flex;align-items:center;gap:6px;width:100%;}
-.yd-num{font-size:9px;color:var(--t3);width:12px;text-align:right;}
-.yd-line{flex:1;height:5px;display:flex;gap:5px;align-items:center;}
-.yd-yang{flex:1;height:5px;background:var(--gold);border-radius:1px;}
-.yd-yin-l,.yd-yin-r{flex:1;height:5px;border-radius:1px;}
-.yd-yin-l{background:var(--red);}
-.yd-yin-r{background:var(--red);}
-.yd-mark{font-size:9px;width:12px;color:var(--gold2);}
-.yd-dong .yd-yang,.yd-dong .yd-yin-l,.yd-dong .yd-yin-r{box-shadow:0 0 6px rgba(200,168,75,.5);}
+/* ══ 卦盘 ══ */
+.gua-panel{display:flex;flex-direction:column;gap:6px;padding:8px 0;}
+.yao-line{display:grid;grid-template-columns:60px 1fr 60px 60px 60px 60px;
+  gap:6px;align-items:center;padding:6px 8px;border-radius:2px;transition:.2s;}
+.yao-line:hover{background:rgba(42,106,192,.06);}
+.yao-line.is-dong{background:rgba(42,106,192,.1);border-left:2px solid var(--blue3);}
+.yao-line.is-shi{background:rgba(74,144,224,.08);border-right:2px solid var(--blue4);}
+.yao-line.is-ying{background:rgba(100,160,220,.05);border-right:2px solid var(--star3);}
+.yao-sym{font-size:18px;letter-spacing:2px;font-family:monospace;color:var(--star2);}
+.yao-sym.dong{color:var(--blue4);}
+.yao-tag{font-size:10px;padding:2px 6px;border-radius:2px;letter-spacing:1px;text-align:center;}
+.tag-shi{background:rgba(74,144,224,.15);color:var(--blue4);border:1px solid rgba(74,144,224,.3);}
+.tag-ying{background:rgba(100,160,220,.1);color:var(--star3);border:1px solid rgba(100,160,220,.2);}
+.tag-dong{background:rgba(42,106,192,.2);color:var(--blue3);border:1px solid rgba(42,106,192,.3);}
+.tag-kong{background:rgba(58,80,112,.2);color:var(--t3);border:1px solid rgba(58,80,112,.3);}
+.yao-gz{font-size:12px;color:var(--t2);letter-spacing:2px;}
+.yao-lq{font-size:11px;letter-spacing:1px;}
+.lq-fu{color:#7ab8f5;} .lq-xiong{color:#9a5ac0;} .lq-zi{color:#3a9a6a;}
+.lq-cai{color:#c8a84b;} .lq-guan{color:#e04030;} .lq-shen{color:#a0c0ff;}
+.yao-shen{font-size:11px;color:var(--t3);}
+.yao-bian{font-size:11px;color:var(--star3);}
 
-/* ══ 详情表 ══ */
-.detail-table{width:100%;border-collapse:collapse;font-size:12px;}
-.detail-table th{color:var(--gold3);font-weight:400;letter-spacing:2px;padding:7px 5px;
-  border-bottom:1px solid var(--bd2);text-align:center;font-size:10px;white-space:nowrap;}
-.detail-table td{padding:9px 5px;text-align:center;border-bottom:1px solid var(--bd);
-  color:var(--t1);vertical-align:middle;white-space:nowrap;}
-.detail-table tr:last-child td{border-bottom:none;}
-.detail-table tr.tr-shi td{background:rgba(200,168,75,.05);}
-.detail-table tr.tr-ying td{background:rgba(42,112,80,.05);}
-.detail-table tr.tr-dong td{background:rgba(184,50,40,.05);}
-.detail-table tr.tr-kong td{opacity:.55;}
+/* ══ 卦名 ══ */
+.gua-name-bar{
+  text-align:center;padding:12px;
+  background:rgba(42,106,192,.08);
+  border:1px solid var(--bd2);border-radius:2px;margin-bottom:12px;
+}
+.gua-name-main{font-family:'Ma Shan Zheng',serif;font-size:20px;color:var(--blue4);letter-spacing:6px;}
+.gua-name-arrow{color:var(--t3);margin:0 8px;}
+.gua-name-bian{font-size:14px;color:var(--star3);letter-spacing:4px;}
 
-/* 标签 */
-.tag{display:inline-block;padding:1px 5px;border-radius:1px;font-size:9px;letter-spacing:1px;margin:1px;}
-.tag-shi{background:rgba(200,168,75,.2);color:var(--gold);border:1px solid var(--gold3);}
-.tag-ying{background:rgba(42,112,80,.2);color:var(--jade2);border:1px solid var(--jade);}
-.tag-dong{background:rgba(184,50,40,.2);color:var(--red2);border:1px solid var(--red);}
-.tag-kong{background:rgba(90,78,56,.2);color:var(--t2);border:1px solid var(--bd2);}
-.tag-yue{background:rgba(74,128,192,.2);color:var(--blue2);border:1px solid var(--blue);}
-.tag-ri{background:rgba(106,58,138,.2);color:var(--purple2);border:1px solid var(--purple);}
-.tag-fu{background:rgba(138,154,170,.2);color:var(--silver2);border:1px solid var(--silver);}
-
-/* 六神颜色 */
-.s0{color:#4a9eff;} .s1{color:#e04030;} .s2{color:#c8a84b;}
-.s3{color:#9a5ac0;} .s4{color:#b0c0cc;} .s5{color:#3a9a6a;}
-
-/* 五行颜色 */
-.wx-木{color:#3a9a4a;} .wx-火{color:#e04030;} .wx-土{color:#c8a84b;}
-.wx-金{color:#b0c0cc;} .wx-水{color:#4a9eff;}
-
-/* ══ 信息栏 ══ */
-.info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-bottom:16px;}
-.info-box{background:var(--bg3);border:1px solid var(--bd);border-radius:2px;padding:10px;text-align:center;}
-.info-box-label{font-size:9px;color:var(--t3);letter-spacing:2px;margin-bottom:4px;}
-.info-box-val{font-size:13px;color:var(--gold);letter-spacing:2px;}
-
-/* ══ 标签页 ══ */
-.tabs{display:flex;gap:0;border-bottom:1px solid var(--bd2);margin-bottom:0;flex-wrap:wrap;}
-.tab{padding:9px 18px;font-size:11px;color:var(--t2);letter-spacing:2px;cursor:pointer;
-  border-bottom:2px solid transparent;transition:.2s;margin-bottom:-1px;}
-.tab:hover{color:var(--gold);}
-.tab.active{color:var(--gold2);border-bottom-color:var(--gold);}
-.tab-content{padding:18px 0;}
-.tab-pane{display:none;}
-.tab-pane.active{display:block;}
+/* ══ 分析区 ══ */
+.analysis-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.analysis-box{
+  background:rgba(8,21,48,.6);border:1px solid var(--bd2);
+  border-radius:2px;padding:12px;
+}
+.analysis-title{font-size:10px;color:var(--blue3);letter-spacing:3px;margin-bottom:8px;}
+.analysis-val{font-size:12px;color:var(--t1);line-height:1.8;letter-spacing:1px;}
+.analysis-val span{color:var(--t2);}
 
 /* ══ 吉凶按钮 ══ */
-.jx-row{display:flex;gap:8px;flex-wrap:wrap;}
-.jx-btn{padding:7px 14px;border:1px solid var(--bd);background:var(--bg3);color:var(--t2);
-  font-family:'Noto Serif SC',serif;font-size:12px;letter-spacing:2px;cursor:pointer;border-radius:2px;transition:.2s;}
-.jx-btn:hover{border-color:var(--bd2);}
-.jx-btn.ji{background:rgba(42,112,80,.2);border-color:var(--jade);color:var(--jade2);}
-.jx-btn.zhong{background:rgba(200,168,75,.1);border-color:var(--gold3);color:var(--gold);}
-.jx-btn.xiong{background:rgba(184,50,40,.2);border-color:var(--red);color:var(--red2);}
+.jx-btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+.jx-btn{
+  padding:6px 14px;border:1px solid var(--bd2);
+  background:var(--bg3);color:var(--t2);
+  font-size:11px;letter-spacing:2px;cursor:pointer;border-radius:2px;transition:.2s;
+}
+.jx-btn:hover{border-color:var(--bd3);color:var(--t1);}
+.jx-btn.ji{border-color:var(--jade2);color:var(--jade2);background:rgba(58,154,106,.1);}
+.jx-btn.xiong{border-color:var(--red2);color:var(--red2);background:rgba(224,64,48,.1);}
+.jx-btn.zhong{border-color:var(--blue3);color:var(--blue4);background:rgba(42,106,192,.1);}
 
-/* ══ 十神卡片 ══ */
-.ss-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;}
-.ss-card{background:var(--bg3);border:1px solid var(--bd);border-radius:3px;padding:14px;transition:.2s;cursor:pointer;}
-.ss-card:hover{border-color:var(--gold3);}
-.ss-card.active{border-color:var(--gold);background:rgba(200,168,75,.06);}
-.ss-name{font-size:14px;color:var(--gold);letter-spacing:3px;margin-bottom:8px;
-  padding-bottom:6px;border-bottom:1px solid var(--bd2);}
-.ss-items{display:flex;flex-direction:column;gap:4px;}
-.ss-item{font-size:11px;color:var(--t2);line-height:1.7;padding-left:8px;position:relative;}
-.ss-item::before{content:'·';position:absolute;left:0;color:var(--gold3);}
+/* ══ 解读区 ══ */
+.jiedu-area{display:flex;flex-direction:column;gap:10px;}
+.jiedu-row{display:flex;flex-direction:column;gap:4px;}
+textarea.field{resize:vertical;min-height:60px;line-height:1.7;}
 
-/* ══ 历史记录 ══ */
-.hist-list{display:flex;flex-direction:column;gap:8px;max-height:500px;overflow-y:auto;}
-.hist-list::-webkit-scrollbar{width:3px;}
-.hist-list::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:2px;}
-.hist-item{background:var(--bg3);border:1px solid var(--bd);border-radius:3px;padding:12px 14px;
-  cursor:pointer;transition:.2s;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
-.hist-item:hover{border-color:var(--gold3);}
-.hist-gua{font-size:13px;color:var(--gold);letter-spacing:2px;margin-bottom:3px;}
-.hist-q{font-size:11px;color:var(--t2);margin-bottom:3px;}
-.hist-date{font-size:10px;color:var(--t3);}
-.hist-jx{font-size:11px;padding:3px 8px;border-radius:2px;flex-shrink:0;}
+/* ══ 类像卡片 ══ */
+.shishen-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;}
+.ss-card{
+  background:rgba(5,14,36,.9);border:1px solid var(--bd2);
+  border-radius:3px;padding:14px;transition:.2s;cursor:default;
+}
+.ss-card:hover{border-color:var(--blue3);box-shadow:0 0 12px rgba(42,106,192,.2);}
+.ss-card-title{
+  font-size:12px;color:var(--blue4);letter-spacing:3px;
+  margin-bottom:10px;padding-bottom:8px;
+  border-bottom:1px solid var(--bd2);
+}
+.ss-card-item{font-size:11px;color:var(--t2);line-height:1.9;padding-left:8px;
+  border-left:1px solid var(--bd2);}
+.ss-card-item::before{content:'· ';}
 
-/* ══ 空状态 ══ */
-.empty{text-align:center;padding:50px 20px;color:var(--t3);}
-.empty-icon{font-size:40px;margin-bottom:12px;opacity:.3;}
-.empty p{font-size:12px;letter-spacing:2px;}
+/* ══ 历史 ══ */
+.hist-list{display:flex;flex-direction:column;gap:8px;}
+.hist-item{
+  background:rgba(8,21,48,.7);border:1px solid var(--bd);
+  border-radius:2px;padding:12px 14px;cursor:pointer;transition:.2s;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.hist-item:hover{border-color:var(--blue3);background:rgba(42,106,192,.08);}
+.hist-gua{font-size:13px;color:var(--blue4);letter-spacing:3px;margin-bottom:3px;}
+.hist-q{font-size:11px;color:var(--t2);letter-spacing:1px;}
+.hist-date{font-size:10px;color:var(--t3);margin-top:3px;}
 
-/* ══ 分析面板 ══ */
-.analysis-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-@media(max-width:700px){.analysis-grid{grid-template-columns:1fr;}}
-.analysis-box{background:var(--bg3);border:1px solid var(--bd);border-radius:3px;padding:14px;}
-.analysis-title{font-size:10px;color:var(--gold3);letter-spacing:3px;margin-bottom:10px;}
-.analysis-val{font-size:12px;color:var(--t1);line-height:1.9;}
-.analysis-val span{color:var(--gold);margin-right:4px;}
+/* ══ 铜钱动画 ══ */
+.coin-area{text-align:center;padding:16px 0;}
+#coinIcon{font-size:48px;cursor:pointer;transition:.3s;display:inline-block;filter:drop-shadow(0 0 8px rgba(74,144,224,.4));}
+#coinIcon:hover{transform:scale(1.1);filter:drop-shadow(0 0 16px rgba(74,144,224,.6));}
+@keyframes pulse{0%,100%{transform:rotate(0)}25%{transform:rotate(-15deg)}75%{transform:rotate(15deg)}}
+.coin-yaos{display:flex;gap:6px;justify-content:center;margin-top:12px;flex-wrap:wrap;}
+.coin-yao-tag{
+  padding:4px 10px;border-radius:2px;font-size:12px;letter-spacing:2px;
+  border:1px solid var(--bd2);color:var(--t2);
+}
+.coin-yao-tag.yang{border-color:var(--blue3);color:var(--blue4);background:rgba(42,106,192,.1);}
+.coin-yao-tag.yin{border-color:var(--star3);color:var(--star2);background:rgba(100,160,220,.08);}
+.coin-yao-tag.oyang{border-color:var(--gold3);color:var(--gold2);background:rgba(200,168,75,.08);}
+.coin-yao-tag.oyin{border-color:#9a5ac0;color:#c080f0;background:rgba(154,90,192,.08);}
 
-/* ══ 收费区 ══ */
-.pay-banner{background:linear-gradient(135deg,rgba(200,168,75,.08),rgba(200,168,75,.03));
-  border:1px solid var(--bd2);border-radius:3px;padding:16px 20px;
-  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px;}
-.pay-text h3{font-size:13px;color:var(--gold2);letter-spacing:3px;margin-bottom:5px;}
-.pay-text p{font-size:11px;color:var(--t2);letter-spacing:1px;}
-.pay-btns{display:flex;gap:8px;flex-wrap:wrap;}
-.btn-pay{padding:9px 20px;background:linear-gradient(135deg,#7a5818,#c8a84b);border:none;border-radius:2px;
-  color:#0a0806;font-family:'Ma Shan Zheng',serif;font-size:14px;letter-spacing:3px;cursor:pointer;transition:.3s;}
-.btn-pay:hover{box-shadow:0 0 14px rgba(200,168,75,.4);}
+/* ══ 收费横幅 ══ */
+.pay-banner{
+  background:linear-gradient(135deg,rgba(26,58,122,.9),rgba(42,90,180,.7));
+  border:1px solid var(--blue3);border-radius:3px;
+  padding:14px 20px;margin-bottom:20px;
+  display:flex;align-items:center;justify-content:space-between;
+  backdrop-filter:blur(4px);
+}
+.pay-banner-text{font-size:12px;color:var(--blue4);letter-spacing:2px;}
+.pay-banner-sub{font-size:10px;color:var(--t2);margin-top:3px;letter-spacing:1px;}
 
-/* ══ 罗盘装饰 ══ */
-.luopan{width:80px;height:80px;border-radius:50%;border:2px solid var(--gold3);
-  display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;}
-.luopan::before{content:'☯';font-size:28px;color:var(--gold3);}
+/* ══ 页签 ══ */
+.page{display:none;} .page.active{display:block;}
 
-/* ══ 动画 ══ */
-@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
-.fade-up{animation:fadeUp .4s ease forwards;}
-@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.6;}}
-.pulse{animation:pulse 2s infinite;}
-
-/* ══ 底栏 ══ */
-.footer{text-align:center;padding:24px;color:var(--t3);font-size:10px;letter-spacing:3px;
-  border-top:1px solid var(--bd);margin-top:20px;}
+/* ══ 滚动条 ══ */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:2px;}
+::-webkit-scrollbar-thumb:hover{background:var(--bd3);}
 </style>
 </head>
 <body>
+
+<!-- 星空背景画布 -->
+<canvas id="starCanvas"></canvas>
 
 <!-- 顶栏 -->
 <div class="topbar">
@@ -265,13 +337,16 @@ select.field{cursor:pointer;appearance:none;
     <button class="nav-btn" onclick="showPage('help')">使用说明</button>
   </div>
   <div class="topbar-right">
-    <!-- ⚠️ 预留：接入支付后修改此处 -->
     <div class="vip-tag" onclick="openVip()">✦ 开通会员</div>
   </div>
 </div>
 
 <!-- 英雄区 -->
 <div class="hero">
+  <!-- 北斗七星动画 -->
+  <div class="beidou-wrap">
+    <canvas id="beidouCanvas" width="180" height="180"></canvas>
+  </div>
   <div class="hero-ornament">✦ 汇 · 东 · 解 · 卦 ✦</div>
   <h1>汇東解卦</h1>
   <div class="hero-sub">六爻金钱卦 · 专业排盘 · 精准解读</div>
@@ -1737,6 +1812,162 @@ function getYaoGejuAnalysis(g, monthWX) {
 // ══════════════════════════════════════════════════════
 initYaoRows();
 updateTime();
+
+// ══════════════════════════════════════════════════════
+// 星空背景
+// ══════════════════════════════════════════════════════
+(function initStars(){
+  const cv = document.getElementById('starCanvas');
+  const ctx = cv.getContext('2d');
+  let W, H, stars=[];
+  function resize(){
+    W=cv.width=window.innerWidth;
+    H=cv.height=window.innerHeight;
+  }
+  function mkStars(){
+    stars=[];
+    const n=Math.floor(W*H/1800);
+    for(let i=0;i<n;i++){
+      stars.push({
+        x:Math.random()*W, y:Math.random()*H,
+        r:Math.random()*1.2+0.2,
+        a:Math.random(),
+        da:(Math.random()-0.5)*0.008,
+        color:`hsl(${200+Math.random()*40},${60+Math.random()*40}%,${70+Math.random()*30}%)`
+      });
+    }
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    stars.forEach(s=>{
+      s.a+=s.da;
+      if(s.a<0.1||s.a>1){s.da*=-1;}
+      ctx.beginPath();
+      ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+      ctx.fillStyle=s.color;
+      ctx.globalAlpha=s.a;
+      ctx.fill();
+    });
+    ctx.globalAlpha=1;
+    requestAnimationFrame(draw);
+  }
+  resize(); mkStars(); draw();
+  window.addEventListener('resize',()=>{resize();mkStars();});
+})();
+
+// ══════════════════════════════════════════════════════
+// 北斗七星动画（绕北极星顺时针，每15度停顿）
+// ══════════════════════════════════════════════════════
+(function initBeidou(){
+  const cv = document.getElementById('beidouCanvas');
+  if(!cv) return;
+  const ctx = cv.getContext('2d');
+  const CX=90, CY=90; // 北极星位置（中心）
+
+  // 北斗七星相对坐标（以北极星为原点，半径约55px的轨道上）
+  // 真实北斗七星形状：勺柄+勺斗
+  const BEIDOU_BASE = [
+    {name:'天枢', x: 0,  y:-55, r:3.2},  // 1
+    {name:'天璇', x: 14, y:-48, r:2.8},  // 2
+    {name:'天玑', x: 24, y:-36, r:2.6},  // 3
+    {name:'天权', x: 28, y:-22, r:2.2},  // 4
+    {name:'玉衡', x: 18, y:-8,  r:3.0},  // 5
+    {name:'开阳', x: 32, y: 8,  r:2.8},  // 6
+    {name:'摇光', x: 48, y: 20, r:2.4},  // 7
+  ];
+  // 连线顺序
+  const LINES = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]];
+
+  let angle = 0;       // 当前旋转角度（度）
+  let targetAngle = 0; // 目标角度
+  let paused = false;
+  let pauseTimer = 0;
+
+  function toRad(deg){ return deg * Math.PI / 180; }
+
+  function drawFrame(){
+    ctx.clearRect(0,0,180,180);
+
+    // 北极星（中心发光点）
+    const grd = ctx.createRadialGradient(CX,CY,0,CX,CY,12);
+    grd.addColorStop(0,'rgba(200,230,255,0.9)');
+    grd.addColorStop(0.3,'rgba(120,180,255,0.5)');
+    grd.addColorStop(1,'rgba(120,180,255,0)');
+    ctx.beginPath();
+    ctx.arc(CX,CY,12,0,Math.PI*2);
+    ctx.fillStyle=grd;
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(CX,CY,2.5,0,Math.PI*2);
+    ctx.fillStyle='#e8f4ff';
+    ctx.fill();
+
+    // 计算旋转后的星星坐标
+    const rad = toRad(angle);
+    const cos = Math.cos(rad), sin = Math.sin(rad);
+    const pts = BEIDOU_BASE.map(s=>({
+      x: CX + s.x*cos - s.y*sin,
+      y: CY + s.x*sin + s.y*cos,
+      r: s.r, name: s.name
+    }));
+
+    // 画连线
+    ctx.strokeStyle='rgba(100,160,240,0.35)';
+    ctx.lineWidth=1;
+    LINES.forEach(([a,b])=>{
+      ctx.beginPath();
+      ctx.moveTo(pts[a].x,pts[a].y);
+      ctx.lineTo(pts[b].x,pts[b].y);
+      ctx.stroke();
+    });
+
+    // 画星星
+    pts.forEach((p,i)=>{
+      const g2 = ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*3);
+      g2.addColorStop(0,'rgba(180,220,255,0.9)');
+      g2.addColorStop(0.4,'rgba(100,160,240,0.5)');
+      g2.addColorStop(1,'rgba(100,160,240,0)');
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r*3,0,Math.PI*2);
+      ctx.fillStyle=g2;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle='#c8e8ff';
+      ctx.fill();
+    });
+  }
+
+  let lastTime = 0;
+  const STEP = 15;       // 每步15度
+  const SPEED = 0.6;     // 度/帧
+  const PAUSE_MS = 600;  // 每步停顿600ms
+
+  function animate(ts){
+    requestAnimationFrame(animate);
+    if(!lastTime) lastTime=ts;
+    const dt = ts-lastTime; lastTime=ts;
+
+    if(paused){
+      pauseTimer-=dt;
+      if(pauseTimer<=0) paused=false;
+    } else {
+      const diff = targetAngle - angle;
+      if(Math.abs(diff)<SPEED){
+        angle=targetAngle;
+        // 到达目标，停顿后继续
+        paused=true;
+        pauseTimer=PAUSE_MS;
+        targetAngle+=STEP; // 下一个15度
+      } else {
+        angle+=SPEED; // 顺时针
+      }
+    }
+    drawFrame();
+  }
+  requestAnimationFrame(animate);
+})();
+
 // 设置时间起卦默认值
 const now = new Date();
 const pad = n=>String(n).padStart(2,'0');
